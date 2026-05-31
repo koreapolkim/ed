@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>영암경찰과 함께하는 범죄예방교실</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+
+<style>
+  :root{
+    --max-width:480px;
+    --page-pad:14px;
+    --navy:#082b59;
+    --card-bg:#dff1ff;
+    --card-bg-2:#cfeaff;
+    --card-border:#91cfff;
+    --footer-h:58px;
+  }
+
+  *{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  html{
+    -webkit-text-size-adjust:100%;
+    background:#fff;
+  }
+
+  body{
+    margin:0;
+    min-height:100dvh;
+    font-family:
+      'Apple SD Gothic Neo',
+      'Noto Sans KR',
+      'Malgun Gothic',
+      Arial,
+      sans-serif;
+    background:#fff;
+    color:var(--navy);
+    overflow-x:hidden;
+    padding-bottom:var(--footer-h);
+  }
+
+  a{
+    color:inherit;
+    text-decoration:none;
+  }
+
+  .app{
+    width:100%;
+    max-width:var(--max-width);
+    min-height:calc(100dvh - var(--footer-h));
+    margin:0 auto;
+    padding:
+      max(16px, env(safe-area-inset-top))
+      var(--page-pad)
+      20px;
+  }
+
+  .hero{
+    position:relative;
+    width:100%;
+    height:176px;
+    border-radius:30px;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255,255,255,.98), transparent 34%),
+      linear-gradient(145deg, #ffffff 0%, #ecf8ff 52%, #d7f0ff 100%);
+    box-shadow:
+      0 12px 28px rgba(37,118,198,.13),
+      inset 0 1px 0 rgba(255,255,255,.95);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px 18px;
+    margin-bottom:14px;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    left:-20%;
+    right:-18%;
+    bottom:-44%;
+    height:62%;
+    border-radius:50%;
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.75), rgba(255,255,255,.13)),
+      rgba(112,190,255,.18);
+    transform:rotate(-4deg);
+    animation:heroWave 6s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+
+  .hero-title{
+    position:relative;
+    z-index:2;
+    width:100%;
+    text-align:center;
+    font-family:
+      'Apple SD Gothic Neo',
+      'Noto Sans KR',
+      'Malgun Gothic',
+      Arial,
+      sans-serif;
+    font-size:clamp(25px, 7.5vw, 38px);
+    line-height:1.14;
+    font-weight:900;
+    letter-spacing:-1.25px;
+    color:#062b59;
+    word-break:keep-all;
+    text-shadow:
+      0 2px 0 rgba(255,255,255,.92),
+      0 5px 12px rgba(9,63,118,.20),
+      0 12px 24px rgba(34,126,214,.15);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+
+  .hero-title.fade{
+    opacity:0;
+    transform:translateY(5px) scale(.985);
+  }
+
+  .button-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .law-card{
+    position:relative;
+    width:100%;
+    height:78px;
+    border-radius:20px;
+    border:1.5px solid var(--card-border);
+    background:
+      radial-gradient(circle at 15% 22%, rgba(255,255,255,.8), transparent 32%),
+      linear-gradient(145deg, #e9f7ff 0%, var(--card-bg) 56%, var(--card-bg-2) 100%);
+    box-shadow:
+      0 10px 22px rgba(36,124,208,.11),
+      inset 0 1px 0 rgba(255,255,255,.95);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    padding:14px 18px 14px 20px;
+    cursor:pointer;
+    isolation:isolate;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+
+  .law-card::before{
+    content:"";
+    position:absolute;
+    left:-22%;
+    bottom:-42%;
+    width:88%;
+    height:60%;
+    border-radius:50%;
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.08)),
+      rgba(103,189,255,.18);
+    transform:rotate(-4deg);
+    animation:cardWave 5.5s ease-in-out infinite alternate;
+    z-index:-2;
+    pointer-events:none;
+  }
+
+  .law-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 11% 72%, rgba(255,255,255,.95) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 72% 24%, rgba(255,255,255,.85) 0 2px, transparent 3px),
+      radial-gradient(circle at 84% 78%, rgba(255,255,255,.8) 0 1.6px, transparent 2.6px);
+    opacity:.75;
+    pointer-events:none;
+    z-index:-1;
+  }
+
+  .law-card:active{
+    transform:scale(.985);
+    box-shadow:
+      0 6px 16px rgba(36,124,208,.16),
+      inset 0 1px 0 rgba(255,255,255,.95);
+  }
+
+  .card-title{
+    position:relative;
+    z-index:3;
+    display:block;
+    width:100%;
+    max-width:100%;
+    white-space:nowrap;
+    overflow:visible;
+    color:#1267a8;
+    font-weight:900;
+    font-size:clamp(20px, 5.6vw, 28px);
+    line-height:1.05;
+    letter-spacing:-.95px;
+    text-shadow:
+      0 2px 0 rgba(255,255,255,.84),
+      0 5px 10px rgba(18,103,168,.13);
+  }
+
+  .flag-bg{
+    position:absolute;
+    z-index:1;
+    top:50%;
+    right:14px;
+    width:clamp(86px, 25vw, 116px);
+    height:clamp(54px, 15.8vw, 72px);
+    transform:translateY(-50%);
+    opacity:.48;
+    pointer-events:none;
+    filter:drop-shadow(0 6px 9px rgba(35,96,150,.10));
+    overflow:hidden;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .flag-bg img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+    display:block;
+  }
+
+  .flag-bg::after{
+    content:"";
+    position:absolute;
+    top:-70%;
+    left:-90%;
+    width:62%;
+    height:230%;
+    background:linear-gradient(
+      135deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,.08) 30%,
+      rgba(255,255,255,.95) 50%,
+      rgba(255,255,255,.12) 70%,
+      rgba(255,255,255,0) 100%
+    );
+    transform:translate(-80%, -40%) rotate(0deg);
+    animation:flagShine 2.6s ease-in-out infinite;
+    mix-blend-mode:screen;
+  }
+
+  .footer-fixed{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:99;
+    background:#fff;
+    display:flex;
+    justify-content:center;
+    padding:8px 0 max(8px, env(safe-area-inset-bottom));
+    pointer-events:none;
+  }
+
+  .footer-fixed > div{
+    width:100%;
+    max-width:var(--max-width);
+    text-align:center;
+    color:#777;
+    font-size:calc(12px + 2pt);
+    line-height:1.35;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    padding:0 10px;
+  }
+
+  .footer-fixed .brand-line,
+  .footer-fixed .copy-right{
+    margin:0;
+  }
+
+  @keyframes flagShine{
+    0%{
+      transform:translate(-110%, -45%) rotate(0deg);
+      opacity:0;
+    }
+    18%{
+      opacity:.95;
+    }
+    55%{
+      transform:translate(210%, 40%) rotate(0deg);
+      opacity:.8;
+    }
+    100%{
+      transform:translate(240%, 55%) rotate(0deg);
+      opacity:0;
+    }
+  }
+
+  @keyframes heroWave{
+    from{ transform:translateX(-8px) rotate(-4deg); }
+    to{ transform:translateX(12px) rotate(-2deg); }
+  }
+
+  @keyframes cardWave{
+    from{ transform:translateX(-7px) rotate(-4deg); }
+    to{ transform:translateX(10px) rotate(-2deg); }
+  }
+
+  @media (max-width:380px){
+    :root{
+      --page-pad:10px;
+    }
+
+    .hero{
+      height:166px;
+      border-radius:28px;
+      padding:22px 16px;
+    }
+
+    .law-card{
+      height:74px;
+      padding-left:18px;
+      border-radius:19px;
+    }
+
+    .flag-bg{
+      right:10px;
+      width:88px;
+      height:56px;
+      opacity:.46;
+    }
+  }
+
+  @media (max-width:330px){
+    .hero{
+      height:158px;
+    }
+
+    .law-card{
+      height:70px;
+    }
+
+    .flag-bg{
+      width:78px;
+      height:50px;
+      opacity:.43;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,
+    *::before,
+    *::after{
+      animation:none !important;
+      transition:none !important;
+    }
+  }
+</style>
+</head>
+
+<body>
+<main class="app" aria-label="범죄예방교실 언어 선택 화면">
+
+  <section class="hero" aria-live="polite">
+    <div id="hero-title" class="hero-title">영암경찰과 함께하는<br>범죄예방교실</div>
+  </section>
+
+  <section class="button-list" aria-label="언어 선택">
+
+    <a class="law-card" data-lang="ko" href="#">
+      <span class="card-title fit-line">법률 정보</span>
+      <span class="flag-bg" aria-hidden="true">
+        <img data-flag="ko" alt="">
+      </span>
+    </a>
+
+    <a class="law-card" data-lang="zh" href="#">
+      <span class="card-title fit-line">法律信息</span>
+      <span class="flag-bg" aria-hidden="true">
+        <img data-flag="zh" alt="">
+      </span>
+    </a>
+
+    <a class="law-card" data-lang="vi" href="#">
+      <span class="card-title fit-line">Thông tin pháp luật</span>
+      <span class="flag-bg" aria-hidden="true">
+        <img data-flag="vi" alt="">
+      </span>
+    </a>
+
+    <a class="law-card" data-lang="uz" href="#">
+      <span class="card-title fit-line">Huquqiy ma’lumot</span>
+      <span class="flag-bg" aria-hidden="true">
+        <img data-flag="uz" alt="">
+      </span>
+    </a>
+
+  </section>
+</main>
+
+<div class="footer-fixed" aria-hidden="true">
+  <div>
+    <div class="brand-line">Copyright © 영암경찰서 범죄예방대응과</div>
+  </div>
+</div>
+
+<script>
+  /*
+    교육자료 업로드
+  */
+  const PAGE_URLS = {
+    ko: 'https://koreapolkim.github.io/co/k.jpg',
+    zh: 'https://koreapolkim.github.io/co/ce.pdf',
+    vi: 'https://koreapolkim.github.io/co/be.pdf',
+    uz: 'https://koreapolkim.github.io/co/ue.pdf',
+  };
+
+  /*
+    국기이미지
+  */
+  const FLAG_IMAGES = {
+    ko: 'https://koreapolkim.github.io/co/k.jpg',
+    zh: 'https://koreapolkim.github.io/co/c.jpg',
+    vi: 'https://koreapolkim.github.io/co/b.jpg',
+    uz: 'https://koreapolkim.github.io/co/u.jpg',
+  };
+
+  const HERO_TITLES = [
+    '영암경찰과 함께하는<br>범죄예방교실',
+    '与灵岩警察一起<br>上犯罪预防课',
+    'Lớp học phòng ngừa tội phạm<br>cùng Cảnh sát Yeongam',
+    'Yeongam politsiyasi bilan<br>jinoyatchilik profilaktikasi darsi'
+  ];
+
+  const heroTitle = document.getElementById('hero-title');
+  let heroIndex = 0;
+
+  function applyLinks(){
+    document.querySelectorAll('.law-card[data-lang]').forEach(card => {
+      const lang = card.getAttribute('data-lang');
+      const url = PAGE_URLS[lang];
+
+      if (url) {
+        card.setAttribute('href', url);
+      }
+    });
+  }
+
+  function applyFlagImages(){
+    document.querySelectorAll('img[data-flag]').forEach(img => {
+      const lang = img.getAttribute('data-flag');
+      const src = FLAG_IMAGES[lang];
+
+      if (src) {
+        img.src = src;
+      }
+    });
+  }
+
+  function fitSingleLine(el, minPx, maxPx){
+    if (!el) return;
+
+    el.style.fontSize = '';
+    const computed = window.getComputedStyle(el);
+    let size = Math.min(parseFloat(computed.fontSize) || maxPx, maxPx);
+
+    el.style.fontSize = size + 'px';
+
+    let guard = 0;
+    while (el.scrollWidth > el.clientWidth && size > minPx && guard < 90){
+      size -= 0.5;
+      el.style.fontSize = size + 'px';
+      guard++;
+    }
+  }
+
+  function fitAllCardTitles(){
+    document.querySelectorAll('.fit-line').forEach(el => {
+      fitSingleLine(el, 13, 28);
+    });
+  }
+
+  function fitHeroTitle(){
+    if (!heroTitle) return;
+
+    heroTitle.style.fontSize = '';
+    const computed = window.getComputedStyle(heroTitle);
+    let size = parseFloat(computed.fontSize) || 38;
+
+    heroTitle.style.fontSize = size + 'px';
+
+    let guard = 0;
+    while (
+      (heroTitle.scrollWidth > heroTitle.clientWidth || heroTitle.scrollHeight > heroTitle.clientHeight)
+      && size > 18
+      && guard < 90
+    ){
+      size -= 0.5;
+      heroTitle.style.fontSize = size + 'px';
+      guard++;
+    }
+  }
+
+  function fitAll(){
+    fitAllCardTitles();
+    fitHeroTitle();
+  }
+
+  function rotateHeroTitle(){
+    if (!heroTitle) return;
+
+    heroTitle.classList.add('fade');
+
+    setTimeout(() => {
+      heroIndex = (heroIndex + 1) % HERO_TITLES.length;
+      heroTitle.innerHTML = HERO_TITLES[heroIndex];
+      fitHeroTitle();
+      heroTitle.classList.remove('fade');
+    }, 330);
+  }
+
+  let resizeTimer = null;
+
+  function requestFit(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitAll, 80);
+  }
+
+  window.addEventListener('load', () => {
+    applyLinks();
+    applyFlagImages();
+    fitAll();
+    setInterval(rotateHeroTitle, 3000);
+  });
+
+  window.addEventListener('resize', requestFit);
+  window.addEventListener('orientationchange', requestFit);
+
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(fitAll);
+  }
+</script>
+</body>
+</html>
